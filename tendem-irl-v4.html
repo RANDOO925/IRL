@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tendem IRL — humans helping humans, with literally anything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#2742F5;        /* the painted city wall */
+    --paper:#FFFDF4;       /* flyer paper */
+    --ink:#141414;
+    --red:#FF3B30;
+    --yellow:#FFD400;
+    --pink:#FF4D8D;
+    --amber:#E59B32;       /* the one thread back to Tendem */
+    --display:'Anton',sans-serif;
+    --hand:'Permanent Marker',cursive;
+    --body:'Space Grotesk',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--wall);
+    color:var(--ink);
+    overflow-x:hidden;
+    /* subtle wall texture */
+    background-image:
+      radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+      radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px);
+    background-size: 28px 28px, 41px 41px;
+    background-position: 0 0, 14px 19px;
+  }
+  ::selection{background:var(--yellow);color:var(--ink)}
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    background:var(--ink);color:var(--paper);
+    font-family:var(--body);font-weight:700;font-size:14px;
+    letter-spacing:.06em;text-transform:uppercase;
+    overflow:hidden;white-space:nowrap;
+    border-bottom:3px solid var(--yellow);
+    padding:9px 0;
+  }
+  .ticker__inner{display:inline-block;animation:tick 38s linear infinite}
+  .ticker__inner span{margin:0 14px}
+  .ticker__inner em{font-style:normal;color:var(--yellow)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px clamp(16px,4vw,48px);
+  }
+  .wordmark{
+    font-family:var(--display);font-size:clamp(22px,3vw,30px);
+    color:var(--paper);letter-spacing:.02em;text-decoration:none;
+    text-shadow:3px 3px 0 var(--ink);
+    transform:rotate(-1.5deg);display:inline-block;
+  }
+  .wordmark b{color:var(--yellow)}
+  .nav-sticker{
+    font-family:var(--hand);font-size:15px;
+    background:var(--amber);color:var(--ink);
+    padding:7px 14px;border-radius:3px;
+    transform:rotate(2deg);
+    box-shadow:2px 3px 0 rgba(0,0,0,.35);
+    white-space:nowrap;
+  }
+
+  /* ---------- HERO FLYER ---------- */
+  .hero{
+    display:flex;justify-content:center;
+    padding:clamp(16px,4vw,56px) clamp(12px,3vw,32px) clamp(40px,6vw,80px);
+  }
+  .flyer{
+    background:var(--paper);
+    width:min(880px,100%);
+    padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) 0;
+    box-shadow:0 18px 40px rgba(0,0,0,.4);
+    transform:rotate(-.6deg);
+    position:relative;
+    border-radius:2px;
+  }
+  /* tape on corners */
+  .tape{
+    position:absolute;width:110px;height:34px;
+    background:rgba(255,244,179,.85);
+    box-shadow:0 2px 4px rgba(0,0,0,.18);
+    opacity:.92;
+  }
+  .tape--tl{top:-14px;left:-30px;transform:rotate(-38deg)}
+  .tape--tr{top:-14px;right:-30px;transform:rotate(38deg)}
+
+  .flyer__eyebrow{
+    font-family:var(--hand);font-size:clamp(16px,2.4vw,22px);
+    color:var(--red);transform:rotate(-1deg);display:inline-block;
+    margin-bottom:14px;
+  }
+  .flyer h1{
+    font-family:var(--display);
+    font-size:clamp(44px,9.5vw,110px);
+    line-height:.95;letter-spacing:.005em;
+    text-transform:uppercase;
+  }
+  .flyer h1 .hl{
+    background:var(--yellow);
+    padding:0 .08em;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .flyer h1 .hl--pink{background:var(--pink);color:var(--paper)}
+  .flyer__sub{
+    margin-top:22px;font-size:clamp(16px,2.2vw,20px);
+    line-height:1.45;max-width:56ch;font-weight:500;
+  }
+  .flyer__sub b{background:var(--yellow);padding:0 3px}
+  .flyer__cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:28px 0 34px}
+  .btn-loud{
+    font-family:var(--display);font-size:clamp(18px,2.4vw,24px);
+    text-transform:uppercase;letter-spacing:.03em;
+    background:var(--red);color:var(--paper);
+    border:3px solid var(--ink);border-radius:4px;
+    padding:14px 30px;cursor:pointer;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+    text-decoration:none;display:inline-block;
+  }
+  .btn-loud:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .btn-loud:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .btn-loud:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+  .free-scribble{
+    font-family:var(--hand);font-size:clamp(15px,2vw,19px);
+    color:var(--ink);transform:rotate(-2deg);
+  }
+
+  /* tear-off tabs */
+  .tabs-label{
+    font-family:var(--hand);font-size:15px;color:#777;
+    margin-bottom:6px;
+  }
+  .tearoffs{
+    display:flex;border-top:2px dashed #b9b4a2;
+    margin:0 calc(clamp(20px,5vw,64px) * -1);
+    overflow-x:auto;
+  }
+  .tab{
+    flex:1 1 0;min-width:64px;
+    writing-mode:vertical-rl;text-orientation:mixed;
+    font-family:var(--body);font-weight:700;font-size:13px;
+    letter-spacing:.05em;text-transform:uppercase;
+    padding:18px 0;height:150px;
+    border-left:2px dashed #b9b4a2;
+    background:var(--paper);color:var(--ink);
+    cursor:pointer;border-top:none;border-bottom:none;border-right:none;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease;
+    position:relative;
+  }
+  .tab:first-child{border-left:none}
+  .tab:hover{background:var(--yellow)}
+  .tab:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+  .tab.torn{
+    animation:tear .55s ease forwards;
+    pointer-events:none;
+  }
+  @keyframes tear{
+    0%{transform:translateY(0) rotate(0)}
+    35%{transform:translateY(10px) rotate(4deg)}
+    100%{transform:translateY(130px) rotate(14deg);opacity:0}
+  }
+  .tab.regrow{animation:regrow .45s ease forwards}
+  @keyframes regrow{
+    0%{transform:translateY(-40px);opacity:0}
+    70%{transform:translateY(4px);opacity:1}
+    100%{transform:translateY(0);opacity:1}
+  }
+
+  /* ---------- SCRIBBLE DIVIDER ---------- */
+  .shout{
+    text-align:center;
+    font-family:var(--hand);
+    color:var(--paper);
+    font-size:clamp(20px,3.4vw,32px);
+    padding:0 20px 36px;
+    transform:rotate(-1deg);
+    text-shadow:2px 2px 0 rgba(0,0,0,.3);
+  }
+
+  /* ---------- THE BOARD ---------- */
+  .board{padding:10px clamp(16px,4vw,48px) 70px}
+  .board h2, .how h2, .signup h2{
+    font-family:var(--display);text-transform:uppercase;
+    font-size:clamp(34px,6vw,64px);color:var(--paper);
+    text-shadow:4px 4px 0 var(--ink);
+    margin-bottom:8px;
+  }
+  .board__hint{
+    font-family:var(--hand);color:var(--yellow);font-size:18px;margin-bottom:34px;
+  }
+  .board__grid{
+    display:grid;gap:26px;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  }
+  .note{
+    background:var(--paper);padding:24px 22px 20px;
+    box-shadow:0 10px 22px rgba(0,0,0,.35);
+    position:relative;border-radius:2px;
+    transition:transform .18s ease;
+  }
+  .note:hover{transform:rotate(0deg) scale(1.03) !important;z-index:2}
+  .note .pin{
+    position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+    width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ff8f88, var(--red) 65%);
+    box-shadow:0 3px 4px rgba(0,0,0,.35);
+  }
+  .note--yellow{background:#FFF8C4}
+  .note--pink{background:#FFE3EE}
+  .note--blue{background:#E2EAFF}
+  .note__tag{
+    display:inline-block;font-size:11px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 8px;border:2px solid var(--ink);border-radius:99px;
+    margin-bottom:10px;
+  }
+  .note__tag--need{background:var(--yellow)}
+  .note__tag--offer{background:var(--pink);color:var(--ink)}
+  .note h3{
+    font-family:var(--body);font-weight:700;
+    font-size:19px;line-height:1.25;margin-bottom:8px;
+  }
+  .note p{font-size:14.5px;line-height:1.45;color:#3b3b3b}
+  .note .price{
+    font-family:var(--hand);font-size:16px;color:var(--red);
+    display:block;margin-top:12px;transform:rotate(-1.5deg);
+  }
+  .note--empty{
+    background:transparent;border:3px dashed var(--paper);
+    box-shadow:none;color:var(--paper);text-decoration:none;
+    display:block;
+  }
+  .note--empty h3{font-family:var(--display);letter-spacing:.03em;color:var(--paper)}
+  .note--empty p{color:rgba(255,253,244,.85)}
+  .note--empty .price{color:var(--yellow)}
+  .note--empty .pin{background:radial-gradient(circle at 35% 30%, #ffe97a, var(--yellow) 65%)}
+  .note--empty:hover{background:rgba(255,253,244,.08)}
+  .note--empty:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{padding:30px clamp(16px,4vw,48px) 70px}
+  .how__steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:34px}
+  .step{
+    background:var(--ink);color:var(--paper);
+    border:3px solid var(--paper);border-radius:6px;
+    padding:28px 24px;position:relative;
+    box-shadow:7px 7px 0 rgba(0,0,0,.45);
+  }
+  .step__num{
+    font-family:var(--display);font-size:54px;line-height:1;
+    color:var(--yellow);margin-bottom:10px;
+  }
+  .step h3{font-family:var(--body);font-weight:700;font-size:20px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em}
+  .step p{font-size:15px;line-height:1.5;color:#d8d8d8}
+  .step .stamp{
+    position:absolute;top:14px;right:14px;
+    font-family:var(--hand);font-size:13px;color:var(--pink);
+    border:2px solid var(--pink);border-radius:4px;
+    padding:2px 8px;transform:rotate(8deg);
+  }
+
+  /* ---------- MANIFESTO STRIP ---------- */
+  .manifesto{
+    background:var(--ink);
+    border-top:4px solid var(--yellow);border-bottom:4px solid var(--yellow);
+    padding:60px clamp(16px,4vw,48px);
+    text-align:center;
+  }
+  .manifesto p{
+    font-family:var(--display);text-transform:uppercase;
+    font-size:clamp(26px,5vw,52px);line-height:1.12;
+    color:var(--paper);max-width:980px;margin:0 auto;
+  }
+  .manifesto .x{color:var(--red);text-decoration:line-through;text-decoration-thickness:6px}
+  .manifesto .y{color:var(--yellow)}
+  .manifesto small{
+    display:block;margin-top:18px;font-family:var(--hand);
+    font-size:clamp(15px,2vw,19px);color:var(--pink);
+  }
+
+  /* ---------- BRIDGE (subtle Tendem plug) ---------- */
+  .bridge{display:flex;justify-content:center;padding:70px clamp(12px,3vw,32px) 10px}
+  .bridge-flyer{
+    background:var(--amber);
+    width:min(700px,100%);
+    padding:42px clamp(24px,5vw,52px) 46px;
+    transform:rotate(-1deg);
+    box-shadow:0 18px 40px rgba(0,0,0,.4);
+    border-radius:2px;position:relative;
+    text-align:left;
+  }
+  .bridge__psst{
+    font-family:var(--hand);font-size:17px;color:var(--ink);
+    display:inline-block;transform:rotate(-1.5deg);margin-bottom:12px;
+  }
+  .bridge__title{
+    font-family:var(--display);text-transform:uppercase;
+    font-size:clamp(30px,5.4vw,52px);line-height:1.02;
+    color:var(--ink);margin-bottom:16px;
+  }
+  .bridge__copy{
+    font-size:clamp(15px,2vw,18px);line-height:1.5;color:var(--ink);
+    max-width:54ch;margin-bottom:26px;
+  }
+  .bridge__copy b{background:var(--paper);padding:0 3px}
+  .btn-loud--dark{background:var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+  .btn-loud--dark:hover{box-shadow:8px 8px 0 rgba(0,0,0,.45)}
+  .bridge__scribble{
+    font-family:var(--hand);font-size:15px;color:var(--ink);
+    display:inline-block;margin-left:16px;transform:rotate(-2deg);
+  }
+
+  /* ---------- SIGNUP ---------- */
+  .signup{padding:70px clamp(16px,4vw,48px) 90px;display:flex;flex-direction:column;align-items:center}
+  .signup h2{text-align:center}
+  .signup__hint{font-family:var(--hand);color:var(--yellow);font-size:18px;margin-bottom:34px;text-align:center}
+  .form-flyer{
+    background:var(--paper);width:min(560px,100%);
+    padding:38px 34px;transform:rotate(.7deg);
+    box-shadow:0 18px 40px rgba(0,0,0,.4);border-radius:2px;
+    position:relative;
+  }
+  .form-flyer .tape{width:90px;height:28px}
+  .form-flyer label{
+    display:block;font-weight:700;font-size:14px;
+    text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px;
+  }
+  .form-flyer input[type=text], .form-flyer input[type=email]{
+    width:100%;padding:12px 14px;font-family:var(--body);font-size:16px;
+    border:3px solid var(--ink);border-radius:4px;background:#fff;
+  }
+  .form-flyer input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+  .role-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .role{
+    flex:1 1 130px;text-align:center;cursor:pointer;
+    border:3px solid var(--ink);border-radius:4px;
+    padding:12px 8px;font-weight:700;font-size:14px;
+    text-transform:uppercase;letter-spacing:.04em;
+    background:#fff;transition:all .12s ease;user-select:none;
+  }
+  .role input{position:absolute;opacity:0;pointer-events:none}
+  .role:has(input:checked){background:var(--yellow);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+  .role:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+  .form-flyer .btn-loud{width:100%;margin-top:26px;text-align:center}
+  .form-fineprint{font-family:var(--hand);font-size:13px;color:#888;margin-top:14px;text-align:center}
+
+  .success{display:none;text-align:center;padding:30px 10px}
+  .success.show{display:block}
+  .success .big{
+    font-family:var(--display);font-size:clamp(34px,6vw,54px);
+    text-transform:uppercase;line-height:1.05;
+  }
+  .success .big span{background:var(--yellow);padding:0 .1em}
+  .success p{margin-top:14px;font-size:17px;line-height:1.5}
+  .success .hand{font-family:var(--hand);font-size:15px;color:var(--red);margin-top:16px;display:block;transform:rotate(-2deg)}
+  .ghost-back{
+    margin-top:18px;background:none;border:none;cursor:pointer;
+    font-family:var(--body);font-weight:700;font-size:14px;
+    text-transform:uppercase;letter-spacing:.05em;color:#777;
+    text-decoration:underline;
+  }
+  .ghost-back:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+  /* ---------- COMPOSER + LIVE PREVIEW ---------- */
+  .composer{
+    display:grid;grid-template-columns:minmax(0,1fr) 300px;
+    gap:38px;align-items:start;width:min(940px,100%);
+  }
+  .preview-wrap{position:sticky;top:24px}
+  .preview-label{
+    font-family:var(--hand);font-size:16px;color:var(--yellow);
+    display:block;margin-bottom:12px;transform:rotate(-2deg);
+  }
+  .preview-note{transform:rotate(2deg);min-height:180px}
+  .preview-note h3{overflow-wrap:break-word}
+  .preview-note .p-name{
+    display:block;margin-top:10px;font-family:var(--hand);
+    font-size:14px;color:#555;text-align:right;
+  }
+  @media (max-width:760px){
+    .composer{grid-template-columns:1fr}
+    .preview-wrap{position:static;order:-1}
+    .preview-note{transform:rotate(-1deg)}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);color:#bdbdbd;
+    padding:34px clamp(16px,4vw,48px);
+    display:flex;justify-content:space-between;align-items:center;
+    gap:18px;flex-wrap:wrap;font-size:14px;
+  }
+  footer .by{
+    font-family:var(--hand);font-size:15px;
+    background:var(--amber);color:var(--ink);
+    padding:6px 12px;border-radius:3px;transform:rotate(-1.5deg);
+  }
+  footer a{color:var(--yellow);text-decoration:none}
+
+  @media (max-width:560px){
+    .tab{min-width:54px;font-size:11px;height:120px}
+    .tape--tl,.tape--tr{width:80px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker__inner{animation:none}
+    .tab.torn{animation:none;opacity:0}
+    html{scroll-behavior:auto}
+    .btn-loud, .note, .role{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__inner" id="ticker">
+    <span>🐕 DOG WALKED IN LISBON</span><span>•</span>
+    <span>💅 MANICURE TRADED FOR HOMEMADE LASAGNA</span><span>•</span>
+    <span>🛒 GROCERIES DELIVERED TO MRS. K, <em>AGE 84</em></span><span>•</span>
+    <span>🎨 PORTRAIT OF A CAT, PAINTED, <em>€5</em></span><span>•</span>
+    <span>📦 SOMEONE WAITED FOR A COUCH DELIVERY SO YOU DIDN'T HAVE TO</span><span>•</span>
+    <span>🚲 BIKE FIXED BY A GUY NAMED TOMAS</span><span>•</span>
+    <span>👵 DAD FINALLY UNDERSTANDS WHATSAPP</span><span>•</span>
+    <span>🪴 17 PLANTS WATERED DURING ONE VACATION</span><span>•</span>
+    <span>💼 PITCH DECK REVIEWED BY A REAL EXPERT <em>(OK THAT ONE'S JUST TENDEM. IT EXISTS TODAY)</em></span><span>•</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="wordmark" href="#">TENDEM <b>IRL</b></a>
+  <span class="nav-sticker">a field experiment by Tendem</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="flyer">
+    <span class="tape tape--tl"></span>
+    <span class="tape tape--tr"></span>
+    <span class="flyer__eyebrow">FOUND ON A LAMPPOST NEAR YOU ↓</span>
+    <h1>HUMANS<br>HELPING <span class="hl">HUMANS</span><br>WITH <span class="hl hl--pink">LITERALLY</span> ANYTHING</h1>
+    <p class="flyer__sub">
+      Need a manicure? A dog watcher? Someone to buy groceries for your grandma,
+      paint your cat, or queue so you don't have to? Post it.
+      <b>A real human picks it up.</b> Free, or nearly free.
+    </p>
+    <div class="flyer__cta-row">
+      <a class="btn-loud" href="#signup">GET ON THE BOARD</a>
+      <span class="free-scribble">no fees. no gig-economy hustle. promise.</span>
+    </div>
+    <p class="tabs-label">↓ take one (don't worry — a fresh one always grows back)</p>
+    <div class="tearoffs" id="tearoffs">
+      <button class="tab" data-task="Walk my dog">DOG WALK</button>
+      <button class="tab" data-task="Give me a manicure">MANICURE</button>
+      <button class="tab" data-task="Buy groceries for my grandma">GROCERIES</button>
+      <button class="tab" data-task="Paint my cat's portrait">PAINT MY CAT</button>
+      <button class="tab" data-task="Queue for me">QUEUE FOR ME</button>
+      <button class="tab" data-task="Fix my bike">FIX MY BIKE</button>
+      <button class="tab" data-task="Teach my dad WhatsApp">TECH RESCUE</button>
+      <button class="tab" data-task="Water my plants">PLANT SITTER</button>
+    </div>
+  </div>
+</section>
+
+<p class="shout">↑ this is a real idea. the internet just doesn't know it yet ↑</p>
+
+<!-- THE BOARD -->
+<section class="board">
+  <h2>The Board</h2>
+  <p class="board__hint">real tasks, real people, zero algorithms — here's what it'll look like</p>
+  <div class="board__grid">
+    <div class="note" style="transform:rotate(-2deg)">
+      <span class="pin"></span>
+      <span class="note__tag note__tag--need">NEEDED</span>
+      <h3>Someone to watch Biscuit (dog, dramatic) on Saturday</h3>
+      <p>He's a good boy but he howls at pigeons. 4 hours, snacks provided for both of you.</p>
+      <span class="price">pays: €8 + you get to hang out with Biscuit</span>
+    </div>
+    <div class="note note--yellow" style="transform:rotate(1.5deg)">
+      <span class="pin"></span>
+      <span class="note__tag note__tag--offer">OFFERING</span>
+      <h3>I do manicures. I'm learning. You're brave. Let's go.</h3>
+      <p>Beauty school student, 200 hours of practice, steady hands, great playlists.</p>
+      <span class="price">price: free (tips in coffee accepted)</span>
+    </div>
+    <div class="note note--pink" style="transform:rotate(-1deg)">
+      <span class="pin"></span>
+      <span class="note__tag note__tag--need">NEEDED</span>
+      <h3>Groceries for my grandmother, every Tuesday</h3>
+      <p>She lives near the market, has a list, and will absolutely force-feed you pastries.</p>
+      <span class="price">pays: €5/run + pastries (non-negotiable)</span>
+    </div>
+    <div class="note note--blue" style="transform:rotate(2deg)">
+      <span class="pin"></span>
+      <span class="note__tag note__tag--offer">OFFERING</span>
+      <h3>Will paint a small portrait of your pet. Any pet.</h3>
+      <p>Acrylic on paper, slightly wonky in a charming way. Past work includes 3 cats and a turtle.</p>
+      <span class="price">price: €5 flat. the turtle guy cried (happy)</span>
+    </div>
+    <div class="note" style="transform:rotate(1deg)">
+      <span class="pin"></span>
+      <span class="note__tag note__tag--need">NEEDED</span>
+      <h3>Teach my dad to video call. He has strong opinions.</h3>
+      <p>One hour, infinite patience required. He will offer you soup. Take the soup.</p>
+      <span class="price">pays: €10 + soup + eternal family gratitude</span>
+    </div>
+    <div class="note note--yellow" style="transform:rotate(-1.8deg)">
+      <span class="pin"></span>
+      <span class="note__tag note__tag--offer">OFFERING</span>
+      <h3>I fix bikes in my garage on Sundays. Bring yours.</h3>
+      <p>Retired mechanic. I miss the noise. Brakes, chains, mysterious clicks — all welcome.</p>
+      <span class="price">price: free if you stay for coffee</span>
+    </div>
+    <a class="note note--empty" href="#signup" style="transform:rotate(1.2deg)">
+      <span class="pin"></span>
+      <h3>THIS SPOT IS YOURS.</h3>
+      <p>Make your flyer, pin it with your Tendem account, and it's up the day your city opens.</p>
+      <span class="price">make my flyer ↓</span>
+    </a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <h2>How it works</h2>
+  <div class="how__steps">
+    <div class="step">
+      <span class="stamp">takes 30 sec</span>
+      <div class="step__num">1</div>
+      <h3>Post it</h3>
+      <p>Anything. A task, a favor, a weird little job. If a human can do it, it belongs on the board.</p>
+    </div>
+    <div class="step">
+      <span class="stamp">real people</span>
+      <div class="step__num">2</div>
+      <h3>A human raises their hand</h3>
+      <p>Not an algorithm. Not a bidding war. A neighbor, a student, a retiree with free Sundays.</p>
+    </div>
+    <div class="step">
+      <span class="stamp">free-ish</span>
+      <div class="step__num">3</div>
+      <h3>It gets done</h3>
+      <p>For free, for €5, for soup. You both walk away feeling like the internet did something right.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <p>
+    <span class="x">SURGE PRICING</span> <span class="x">5-STAR ANXIETY</span> <span class="x">PLATFORM FEES</span><br>
+    JUST <span class="y">PEOPLE</span> DOING <span class="y">THINGS</span> FOR <span class="y">PEOPLE</span>
+  </p>
+  <small>radical concept, we know. that's why it might work.</small>
+</section>
+
+<!-- BRIDGE: the subtle Tendem plug -->
+<section class="bridge">
+  <div class="bridge-flyer">
+    <span class="tape tape--tl"></span>
+    <span class="tape tape--tr"></span>
+    <span class="bridge__psst">psst — while your city warms up…</span>
+    <h2 class="bridge__title">THE BOARD IS NEW.<br>TENDEM ISN'T.</h2>
+    <p class="bridge__copy">
+      The dog walking is coming. But the pitch deck, the market research, the design
+      review, the "can someone smart just handle this"? <b>Real vetted experts do that
+      on Tendem today</b> — AI speed, human-checked results. Same account, same board,
+      one more reason your future neighbors will like you.
+    </p>
+    <a class="btn-loud btn-loud--dark" href="https://tendem.ai/?utm_source=irl&utm_medium=landing&utm_campaign=tendem_irl_bridge" target="_blank" rel="noopener">TRY A REAL TASK ON TENDEM →</a>
+    <span class="bridge__scribble">takes 1 click. we counted.</span>
+  </div>
+</section>
+
+<!-- COMPOSER / SIGNUP -->
+<section class="signup" id="signup">
+  <h2>Make your flyer</h2>
+  <p class="signup__hint">type it, watch it appear, pin it. the board runs on Tendem accounts — humans only.</p>
+  <div class="composer">
+    <div class="form-flyer">
+      <span class="tape tape--tl"></span>
+      <span class="tape tape--tr"></span>
+      <form id="composer-form" novalidate>
+        <label>This flyer is…</label>
+        <div class="role-row" role="radiogroup" aria-label="Flyer type">
+          <label class="role"><input type="radio" name="kind" value="need" checked>A REQUEST</label>
+          <label class="role"><input type="radio" name="kind" value="offer">AN OFFER</label>
+        </div>
+
+        <label for="c-task">What's the task?</label>
+        <input type="text" id="c-task" name="task" placeholder="e.g. paint my cat's portrait" maxlength="70" required>
+
+        <label for="c-details">Details (optional)</label>
+        <input type="text" id="c-details" name="details" placeholder="He's orange. Extremely orange." maxlength="110">
+
+        <label for="c-price">Price</label>
+        <input type="text" id="c-price" name="price" placeholder="free / €5 / soup" maxlength="40">
+
+        <label for="c-name">Your name</label>
+        <input type="text" id="c-name" name="name" placeholder="Sasha from down the street" maxlength="30">
+
+        <button class="btn-loud" type="submit">PIN IT TO THE BOARD →</button>
+        <p class="form-fineprint">pinning needs a free Tendem account — that's how we keep bots, scammers and non-humans off the board.</p>
+      </form>
+      <div class="success" id="gate">
+        <p class="big">YOUR FLYER IS <span>READY.</span></p>
+        <p>Pins are humans-only, so the last step happens on Tendem: create your free
+        account (about a minute) and your flyer goes up the moment your city opens.</p>
+        <a class="btn-loud btn-loud--dark" id="claimBtn" style="margin-top:22px" href="https://tendem.ai/?utm_source=irl&utm_medium=landing&utm_campaign=tendem_irl_pin" target="_blank" rel="noopener">SIGN UP &amp; PIN IT →</a>
+        <span class="hand">— your flyer travels with you. we wrote it on the link.</span>
+        <button class="ghost-back" id="editBtn" type="button">← edit my flyer</button>
+      </div>
+    </div>
+    <div class="preview-wrap">
+      <span class="preview-label">live preview ↓</span>
+      <div class="note preview-note" id="preview" aria-live="polite">
+        <span class="pin"></span>
+        <span class="note__tag note__tag--need" id="p-tag">NEEDED</span>
+        <h3 id="p-task">Your task goes here</h3>
+        <p id="p-details">A few details make it irresistible.</p>
+        <span class="price" id="p-price">pays: tbd (soup is legal tender)</span>
+        <span class="p-name" id="p-name">— anonymous neighbor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="by">an experiment by Tendem</span>
+  <span>Tendem is where AI speed meets expert certainty — <a href="https://tendem.ai/?utm_source=irl&utm_medium=landing&utm_campaign=tendem_irl_footer">delegate a real task today →</a>. This page is where humans meet humans.</span>
+</footer>
+
+<script>
+  // duplicate ticker content for seamless loop
+  const ticker = document.getElementById('ticker');
+  ticker.innerHTML += ticker.innerHTML;
+
+  // tear-off tabs: tear, prefill, scroll — then a fresh task grows back
+  const taskPool = [
+    {label:'BABYSIT MY PLANT', task:'Babysit my monstera, it has feelings'},
+    {label:'ASSEMBLE IKEA', task:'Assemble my IKEA shelf (I gave up)'},
+    {label:'MOVE A COUCH', task:'Help me move a couch one street over'},
+    {label:'WRITE A POEM', task:'Write a birthday poem for my mom'},
+    {label:'CAT TAXI', task:'Take my cat to the vet (carrier provided)'},
+    {label:'BAKE A CAKE', task:'Bake a cake for a surprise party'},
+    {label:'JUMP MY CAR', task:'Jump-start my car, I left the lights on'},
+    {label:'HEM MY PANTS', task:'Hem one pair of pants'},
+    {label:'READ TO GRANDPA', task:'Read the newspaper to my grandpa on Sundays'},
+    {label:'UNTANGLE CABLES', task:'Untangle the cable drawer of doom'},
+    {label:'WALK WITH ME', task:'Just go on a walk with me, honestly'},
+    {label:'HANG A SHELF', task:'Hang a shelf straight (I cannot)'},
+    {label:'PHOTO SHOOT', task:'Take 5 decent photos of me for LinkedIn'},
+    {label:'SOUP DELIVERY', task:'Bring soup to my sick friend across town'},
+    {label:'TUNE MY GUITAR', task:'Tune my guitar and teach me one chord'},
+    {label:'PUZZLE RESCUE', task:'Find the last missing puzzle piece (1000 pcs)'}
+  ];
+  let poolIndex = 0;
+
+  document.getElementById('tearoffs').addEventListener('click', (e)=>{
+    const tab = e.target.closest('.tab');
+    if(!tab || tab.classList.contains('torn') || tab.classList.contains('regrow')) return;
+    tab.classList.add('torn');
+    const taskInput = document.getElementById('c-task');
+    taskInput.value = tab.dataset.task;
+    taskInput.dispatchEvent(new Event('input'));
+    setTimeout(()=>{
+      document.getElementById('signup').scrollIntoView({behavior:'smooth'});
+      taskInput.focus({preventScroll:true});
+    }, 420);
+    // a new task gets pinned where the old one was torn off
+    setTimeout(()=>{
+      const next = taskPool[poolIndex % taskPool.length];
+      poolIndex++;
+      tab.textContent = next.label;
+      tab.dataset.task = next.task;
+      tab.classList.remove('torn');
+      tab.classList.add('regrow');
+      tab.style.pointerEvents = '';
+      setTimeout(()=> tab.classList.remove('regrow'), 500);
+    }, 650);
+  });
+
+  // ----- flyer composer: live preview -----
+  const $ = id => document.getElementById(id);
+  const fields = {task:$('c-task'), details:$('c-details'), price:$('c-price'), name:$('c-name')};
+  const prev = {tag:$('p-tag'), task:$('p-task'), details:$('p-details'), price:$('p-price'), name:$('p-name')};
+
+  function renderPreview(){
+    const kind = document.querySelector('input[name="kind"]:checked').value;
+    prev.tag.textContent = kind === 'offer' ? 'OFFERING' : 'NEEDED';
+    prev.tag.className = 'note__tag ' + (kind === 'offer' ? 'note__tag--offer' : 'note__tag--need');
+    prev.task.textContent = fields.task.value.trim() || 'Your task goes here';
+    prev.details.textContent = fields.details.value.trim() || 'A few details make it irresistible.';
+    const p = fields.price.value.trim();
+    prev.price.textContent = p
+      ? (kind === 'offer' ? 'price: ' : 'pays: ') + p
+      : 'pays: tbd (soup is legal tender)';
+    prev.name.textContent = '— ' + (fields.name.value.trim() || 'anonymous neighbor');
+  }
+  Object.values(fields).forEach(el => el.addEventListener('input', renderPreview));
+  document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', renderPreview));
+
+  // ----- pin = Tendem signup gate -----
+  const form = document.getElementById('composer-form');
+  const gate = document.getElementById('gate');
+
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const task = fields.task.value.trim();
+    if(!task){ fields.task.focus(); return; }
+    // write the flyer onto the signup link for attribution + future prefill
+    const btn = document.getElementById('claimBtn');
+    const url = new URL(btn.href);
+    const kind = document.querySelector('input[name="kind"]:checked').value;
+    url.searchParams.set('utm_content', (kind + ':' + task).toLowerCase().slice(0,80));
+    btn.href = url.toString();
+    form.style.display='none';
+    gate.classList.add('show');
+    gate.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('editBtn').addEventListener('click',()=>{
+    gate.classList.remove('show');
+    form.style.display='';
+    fields.task.focus();
+  });
+</script>
+</body>
+</html>
